@@ -14,6 +14,10 @@ Cada skill sigue el patrón de **progressive disclosure** (`SKILL.md` conciso + 
 | [`automation-cli-builder`](./skills/automation-cli-builder/SKILL.md) | CLIs ergonómicas (`--dry-run`, `--json`, exit codes), bots, crons y scraping resiliente con checkpoints | `cli-ergonomics-and-exit-codes.md`, `scraping-and-pipeline-resilience.md` |
 | [`security-perf-audit`](./skills/security-perf-audit/SKILL.md) | Auditoría de seguridad (OWASP, IDOR, secretos, headers) + performance (`EXPLAIN ANALYZE`, N+1, caching) | `security-audit-checklist.md`, `performance-profiling-playbook.md` |
 | [`devops-deploy-ready`](./skills/devops-deploy-ready/SKILL.md) | Dockerfiles multi-stage (non-root), `docker-compose`, GitHub Actions CI/CD, healthchecks y graceful shutdown | `dockerfile-and-compose-patterns.md`, `cicd-and-production-readiness.md` |
+| [`systematic-debugging`](./skills/systematic-debugging/SKILL.md) | Debugging por causa raíz, reproducción mínima, hipótesis verificables, `git bisect` y tests de regresión | `root-cause-patterns.md` |
+| [`tdd-testing-qa`](./skills/tdd-testing-qa/SKILL.md) | TDD (Red-Green-Refactor), Vitest/pytest/Go test, Playwright E2E y gate de verificación antes de cerrar | `testing-pyramid-and-playwright.md` |
+| [`git-pr-review-workflow`](./skills/git-pr-review-workflow/SKILL.md) | Conventional Commits, PRs claros, code review priorizado, resolución segura de conflictos, worktrees y releases | `pr-and-review-rubric.md` |
+| [`react-nextjs-best-practices`](./skills/react-nextjs-best-practices/SKILL.md) | React 19 / Next.js App Router: RSC vs Client, eliminación de waterfalls, composición, caching y bundle size | `data-fetching-and-bundles.md` |
 
 ---
 
