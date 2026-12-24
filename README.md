@@ -1,10 +1,10 @@
 # Antigravity Skills (`ArturoFY/antigravity-skills`)
 
-Colección personal de **skills** para [Antigravity](https://antigravity.google) diseñadas para proyectos full-stack (TypeScript/React/Next.js/Vite), backends (Node.js, Python/FastAPI, Go), bases de datos/BaaS (PostgreSQL, Supabase, Firebase, Prisma/Drizzle), automatizaciones/CLIs, seguridad/performance y DevOps.
+Colección personal de **15 skills** para [Antigravity](https://antigravity.google) divididas en dos suites: **Ingeniería de Software** (full-stack, backend, DB/auth, automatización, seguridad/perf, DevOps, debugging, TDD y Git) e **Investigación y Tesis Cuantitativa en Ingeniería** (estructura Reglamento 2024, revisión bibliográfica con verificación de DOIs, APA 7 / IEEE, auditoría de similitud y resultados/sustentación).
 
-Cada skill sigue el patrón de **progressive disclosure** (`SKILL.md` conciso + documentación detallada bajo `references/` que solo se lee bajo demanda).
+Cada skill sigue el patrón de **progressive disclosure** (`SKILL.md` conciso + `references/` y `scripts/` ejecutables bajo demanda).
 
-## Skills incluidas
+## 1. Suite de Ingeniería de Software (10 skills)
 
 | Skill | Propósito | Referencias incluidas |
 | :--- | :--- | :--- |
@@ -18,6 +18,16 @@ Cada skill sigue el patrón de **progressive disclosure** (`SKILL.md` conciso + 
 | [`tdd-testing-qa`](./skills/tdd-testing-qa/SKILL.md) | TDD (Red-Green-Refactor), Vitest/pytest/Go test, Playwright E2E y gate de verificación antes de cerrar | `testing-pyramid-and-playwright.md` |
 | [`git-pr-review-workflow`](./skills/git-pr-review-workflow/SKILL.md) | Conventional Commits, PRs claros, code review priorizado, resolución segura de conflictos, worktrees y releases | `pr-and-review-rubric.md` |
 | [`react-nextjs-best-practices`](./skills/react-nextjs-best-practices/SKILL.md) | React 19 / Next.js App Router: RSC vs Client, eliminación de waterfalls, composición, caching y bundle size | `data-fetching-and-bundles.md` |
+
+## 2. Suite de Investigación y Tesis en Ingeniería (5 skills)
+
+| Skill | Propósito | Referencias y scripts incluidos |
+| :--- | :--- | :--- |
+| [`thesis-architect`](./skills/thesis-architect/SKILL.md) | Plan de Tesis y Tesis Cuantitativa (Reglamento 2024): título ≤20 palabras, Cap. I–V, Matriz de Consistencia y Operacionalización | `quantitative-thesis-structure-2024.md`, `consistency-and-operationalization-matrices.md` |
+| [`literature-review-synthesizer`](./skills/literature-review-synthesizer/SKILL.md) | Marco Teórico (antecedentes int./nac., bases teóricas, marco conceptual), PRISMA ligero y verificación real de DOIs | `prisma-and-synthesis-matrix.md`, `scripts/verify_doi.py` |
+| [`citation-format-master`](./skills/citation-format-master/SKILL.md) | Formateo y auditoría de citas, referencias, tablas y figuras en **APA 7ª ed.** e **IEEE** (+ ISO 690 / Vancouver, Word y LaTeX/BibTeX) | `apa7-ieee-format-guide.md`, `scripts/audit_citations.py` |
+| [`similarity-originality-auditor`](./skills/similarity-originality-auditor/SKILL.md) | Pre-auditoría de similitud textual (n-gramas + fragmentos exactos) contra fuentes locales y parafraseo académico legítimo | `paraphrasing-and-ethics.md`, `scripts/check_similarity.py` |
+| [`thesis-data-results-defense`](./skills/thesis-data-results-defense/SKILL.md) | Cap. V Resultados, validez/confiabilidad (Cronbach/KR-20/Aiken), normalidad y pruebas estadísticas, Discusión, Conclusiones y sustentación | `statistical-tests-and-reliability.md`, `discussion-conclusions-and-defense.md` |
 
 ---
 
