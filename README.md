@@ -1,6 +1,6 @@
 # Antigravity Skills (`ArturoFY/antigravity-skills`)
 
-Colección personal de **15 skills** para [Antigravity](https://antigravity.google) divididas en dos suites: **Ingeniería de Software** (full-stack, backend, DB/auth, automatización, seguridad/perf, DevOps, debugging, TDD y Git) e **Investigación y Tesis Cuantitativa en Ingeniería** (estructura Reglamento 2024, revisión bibliográfica con verificación de DOIs, APA 7 / IEEE, auditoría de similitud y resultados/sustentación).
+Colección personal de **16 skills** para [Antigravity](https://antigravity.google) divididas en tres suites: **Ingeniería de Software**, **Investigación y Tesis Cuantitativa en Ingeniería**, y **Diseño de Interiores CAD/3D (SketchUp + AutoCAD + Render IA)**.
 
 Cada skill sigue el patrón de **progressive disclosure** (`SKILL.md` conciso + `references/` y `scripts/` ejecutables bajo demanda).
 
@@ -28,6 +28,12 @@ Cada skill sigue el patrón de **progressive disclosure** (`SKILL.md` conciso + 
 | [`citation-format-master`](./skills/citation-format-master/SKILL.md) | Formateo y auditoría de citas, referencias, tablas y figuras en **APA 7ª ed.** e **IEEE** (+ ISO 690 / Vancouver, Word y LaTeX/BibTeX) | `apa7-ieee-format-guide.md`, `scripts/audit_citations.py` |
 | [`similarity-originality-auditor`](./skills/similarity-originality-auditor/SKILL.md) | Pre-auditoría de similitud textual (n-gramas + fragmentos exactos) contra fuentes locales y parafraseo académico legítimo | `paraphrasing-and-ethics.md`, `scripts/check_similarity.py` |
 | [`thesis-data-results-defense`](./skills/thesis-data-results-defense/SKILL.md) | Cap. V Resultados, validez/confiabilidad (Cronbach/KR-20/Aiken), normalidad y pruebas estadísticas, Discusión, Conclusiones y sustentación | `statistical-tests-and-reliability.md`, `discussion-conclusions-and-defense.md` |
+
+## 3. Suite de Diseño de Interiores CAD / 3D (1 skill)
+
+| Skill | Propósito | Referencias incluidas |
+| :--- | :--- | :--- |
+| [`interior-cad-pipeline`](./skills/interior-cad-pipeline/SKILL.md) | Flujo completo de interiorismo: PDF de plano → 3D en **SketchUp 2025** → renders fotorrealistas con **Google Gemini** → planos 2D en **AutoCAD 2024** (usa [`interior-cad-mcp`](https://github.com/ArturoFY/interior-cad-mcp)) | `interior-ergonomics-and-cad-standards.md` |
 
 ---
 
