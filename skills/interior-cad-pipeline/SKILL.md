@@ -44,14 +44,22 @@ A3/A2 Sheets & PDFs in AutoCAD 2024 -> Automatic BOQ Quantity Takeoff (CSV)**.
    - **Optional MCP API**: Use `render_perspective_gemini` /
      `render_relight_existing` / `render_style_variations` only when the user
      explicitly asks to use their billed Google AI Studio `GEMINI_API_KEY`.
-6. **Always deliver detailed flat 2D (`Z=0`) CAD drawings**:
-   - Use `acad_build_2d_plan_from_sketchup` (projects real furniture edges at
-     `Z=0`, splits walls around doors/windows, applies `ARCH_METROS` 2-decimal
-     dimensions with `dimrnd=0.01`, opens/inserts cleanly in AutoCAD 2024, and
-     saves natively as `.dwg`).
-   - Use `acad_build_2d_elevation_from_sketchup` for focal carpentry walls (TV
-     wall, kitchen, closets), `acad_add_title_block` for A3/A2 sheet framing +
-     cajetín, and `acad_export_active_to_pdf` for client-ready PDF sheets.
+6. **Always deliver ONE unified `.dwg` (`Model` + `Layout`) — never scatter views into separate files**:
+   - Use **`acad_build_master_project_dwg`** as the default CAD tool. It
+     generates ONE single `.dwg` containing:
+     * **Model Space (`1:1` meters, `Z=0`)**: detailed furnished floorplan WITH
+       architectural section cut lines (`A-A'` horizontal, `B-B'` vertical or
+       user-specified cuts), full architectural sections (with cut wall/slab
+       hatch + projected background), and interior focal elevations neatly
+       spaced side-by-side.
+     * **Paper Space Layout (`A-01_LAMINA`, ISO A3/A2 in mm)**: architectural
+       border, cajetín (title block), and calibrated display-locked Viewports
+       at exact architectural scales framing Plan, Sections, and Elevations on
+       one sheet, opened directly in AutoCAD 2024 and plotted to PDF from the
+       Layout tab.
+   - Only use standalone `acad_build_2d_plan_from_sketchup` /
+     `acad_build_2d_elevation_from_sketchup` if the user explicitly asks for an
+     isolated standalone view.
 
 ## Choose the Right Entry Mode
 
@@ -94,13 +102,14 @@ A3/A2 Sheets & PDFs in AutoCAD 2024 -> Automatic BOQ Quantity Takeoff (CSV)**.
 - Chain the Night/alternate lighting render from the approved Day render PNG so
   all furniture, foliage, and decor stay 100% consistent.
 
-### Phase 5: Detailed Flat 2D Plan, Elevations, Title Block & PDF (AutoCAD 2024)
-- Generate the detailed flat 2D floorplan via `acad_build_2d_plan_from_sketchup`
-  (`insert_into_active_dwg=True`, `save_dwg_filename="<proyecto>_planta.dwg"`).
-- Generate focal wall elevation(s) via `acad_build_2d_elevation_from_sketchup`
-  (e.g., `direction="north"`, `depth_slice_m=1.5`).
-- Optionally frame with A3/A2 border + cajetín (`acad_add_title_block`) and
-  export client PDF (`acad_export_active_to_pdf`).
+### Phase 5: Single Master `.dwg` (`Model` + `Layout`) & PDF (AutoCAD 2024)
+- Call **`acad_build_master_project_dwg`** passing `project_name`,
+  `dwg_filename`, `sections` (default: horizontal `A-A'` + vertical `B-B'`),
+  `elevations` (default: focal north wall), `paper_size="A3"`,
+  `preferred_scale=50`, `open_in_autocad=True`, and `export_pdf=True`.
+- Confirm AutoCAD 2024 opens the single master `.dwg` with `Model` (Plan + Cut
+  Lines + Sections + Elevation) and `A-01_LAMINA` Layout (framed sheet +
+  cajetín + locked viewports) plus the plotted PDF.
 
 ### Phase 6: Automatic Quantity Takeoff / Metrado (BOQ)
 - Call `su_compute_takeoff_boq` to compute floor/ceiling m², gross vs. net wall
