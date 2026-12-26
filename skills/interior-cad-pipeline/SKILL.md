@@ -13,14 +13,14 @@ description: >-
   project.
 ---
 
-# Interior Design CAD, BOQ & Render Pipeline (v0.6.0)
+# Interior Design CAD, BOQ & Render Pipeline (v0.7.0)
 
 Execute complete interior design deliverables — from an external `.dxf`/vector
 `.pdf` floorplan, a new brief, OR an already-started SketchUp `.skp` model —
-through **Bidirectional CAD->3D Ingestion -> SketchUp 2025 3D -> Consistent
-Photorealistic Renders -> Studio Master `.dwg` (Clean 2D Blocks + External
-Studio Template + Automated Visual QA) & PDF in AutoCAD 2024 -> Automatic BOQ
-Quantity Takeoff (CSV)**.
+through **Bidirectional CAD->3D Ingestion -> SketchUp 2025 3D (+ LayOut Vector
+HLR) -> Consistent Photorealistic Renders -> Multi-Sheet Single-DWG (`A-01`,
+`A-02` Cielo Raso, `A-03` Carpintería, `S-01` Seguridad INDECI) + Automated
+Visual QA & PDFs in AutoCAD 2024 -> Automatic BOQ Quantity Takeoff (CSV)**.
 
 ## Non-Negotiable Rules
 
@@ -52,28 +52,30 @@ Quantity Takeoff (CSV)**.
    - **Optional MCP API**: Use `render_perspective_gemini` /
      `render_relight_existing` / `render_style_variations` only when the user
      explicitly asks to use their billed Google AI Studio `GEMINI_API_KEY`.
-7. **Always deliver ONE unified studio-grade `.dwg` (`Model` + `Layout`) AND visually QA it before finishing**:
+7. **Always deliver ONE unified multi-sheet studio `.dwg` (`Model` + `Layouts`) AND visually QA every tab**:
    - Use **`acad_build_master_project_dwg`** as the default CAD tool (with
-     `use_clean_2d_blocks=True`, `run_visual_qa=True`, and optional
-     `template_dxf_path` / `CAD_TEMPLATE_PATH` for studio templates). It outputs
-     ONE single `.dwg` with:
-     * **SOLID BLACK poché** (`A-MUROS-POCHE`) on cut walls & floor/ceiling
-       slabs; **clean 2D architectural CAD blocks** (`BLK_SOFA`, `BLK_POLTRONA`,
-       `BLK_CAMA`, `BLK_ESCRITORIO`, `BLK_PLANTA`, `BLK_NORTE`, etc.) for loose
-       furniture in soft light gray (`A-MOBILIARIO`); exact 3D-projected edges
-       in medium-dark gray for custom built-in carpentry (`A-CARPINTERIA`).
-     * **45° architectural oblique ticks** (`_ARCHTICK`) with **2-tier exterior
-       dimension chains** (partial + total) on all 4 sides of Plan and both
-       sides of Sections; minimalist **open-triangle section cut markers**
-       (`A/A'`, `B/B'`).
-     * **Paper Space Layout (`A-01_LAMINA`, ISO A3/A2 in mm)**: Top full-width
-       framed **Planta** + Bottom side-by-side framed **Cortes / Elevación**,
-       right-aligned underlined titles (`ESC 1/50`), and optional Peruvian
-       horizontal **Membrete** (`include_title_block=True/False`).
-   - **Visual QA Gate**: Always check the returned `visual_qa` score/issues (or
-     call `acad_visual_qa_sheet` on any `.dxf`/`.pdf`) and visually inspect the
-     generated `preview_png` before presenting the CAD deliverables. Fix any
-     text collisions or empty viewports before finishing.
+     `use_clean_2d_blocks=True`, `run_visual_qa=True`, optional
+     `template_dxf_path` / `CAD_TEMPLATE_PATH`, and optional `extra_sheets`):
+     * **`A-01_LAMINA` (default)**: SOLID BLACK cut wall/slab poché, clean 2D
+       CAD blocks for loose furniture, exact edges for built-in carpentry,
+       2-tier `_ARCHTICK` exterior dims, minimalist open-triangle cuts `A-A'` /
+       `B-B'`, North arrow, and optional Peruvian horizontal Membrete.
+     * **`extra_sheets=["ceiling", "carpentry", "safety"]`** adds discipline
+       tabs inside the **EXACT SAME `.dwg`**:
+       - `A-02_CIELO_RASO`: Reflected Ceiling Plan (drywall coffer, LED cove,
+         spots, `N.F.C.R.`/`N.T.T.`) + enlarged ceiling sections `C-C'`/`D-D'`.
+       - `A-03_CARPINTERIA`: Interior carpentry elevations with `ARCH_DETALLE`
+         dims + Paper Space `CUADRO DE VANOS` (Doors & Windows schedule).
+       - `S-01_SEGURIDAD`: INDECI Peru Safety & Evacuation plan (extinguisher,
+         emergency lights, exit, first-aid, safe zone, green evacuation route)
+         + framed `LEYENDA DE SEGURIDAD`.
+   - **Native Vector Hidden-Line Removal (HLR)**: For complex curved/organic 3D
+     elevations where wireframe projection shows back lines, call
+     `su_export_layout_vector(render_mode="vector"|"hybrid")` to use SketchUp
+     2025 Pro's native LayOut Ruby API for razor-sharp HLR `.layout`/`.pdf`/`.dwg`.
+   - **Visual QA Gate**: Always check the returned `visual_qa` score/issues (all
+     tabs via `audit_all_layouts` or `acad_visual_qa_sheet`) and visually
+     inspect the generated PNG previews before presenting deliverables.
 
 ## Choose the Right Entry Mode
 
@@ -118,15 +120,16 @@ Quantity Takeoff (CSV)**.
 - Chain the Night/alternate lighting render from the approved Day render PNG so
   all furniture, foliage, and decor stay 100% consistent.
 
-### Phase 5: Single Studio Master `.dwg` (`Model` + `Layout`), Visual QA & PDF (AutoCAD 2024)
+### Phase 5: Multi-Sheet Studio Master `.dwg`, Visual QA & PDFs (AutoCAD 2024)
 - Call **`acad_build_master_project_dwg`** passing `project_name`,
-  `dwg_filename`, `sections` (default: horizontal `A-A'` + vertical `B-B'`),
-  `elevations` (optional focal walls), `paper_size="A3"`, `preferred_scale=50`,
-  `floor_finish_note`, `include_title_block`, `use_clean_2d_blocks=True`,
-  `run_visual_qa=True`, optional `template_dxf_path`, `open_in_autocad=True`,
-  and `export_pdf=True`.
-- Inspect `visual_qa.preview_png.png_path` and verify `visual_qa.status == "PASS"`
-  with zero text overlaps and zero viewport bleed.
+  `dwg_filename`, `sections`, `elevations`, `extra_sheets` (e.g.
+  `["ceiling", "carpentry"]` for residential or `["ceiling", "carpentry", "safety"]`
+  for commercial spaces), `ceiling_spec`, `safety_spec`, `paper_size="A3"`,
+  `preferred_scale=50`, `use_clean_2d_blocks=True`, `run_visual_qa=True`,
+  `open_in_autocad=True`, and `export_pdf=True`.
+- Optionally call `su_export_layout_vector` when true LayOut HLR vector sheets
+  are requested directly from SketchUp 2025 Pro.
+- Inspect every generated `visual_qa` PNG preview and confirm `PASS`.
 
 ### Phase 6: Automatic Quantity Takeoff / Metrado (BOQ)
 - Call `su_compute_takeoff_boq` to compute floor/ceiling m², gross vs. net wall
