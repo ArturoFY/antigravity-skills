@@ -44,19 +44,22 @@ A3/A2 Sheets & PDFs in AutoCAD 2024 -> Automatic BOQ Quantity Takeoff (CSV)**.
    - **Optional MCP API**: Use `render_perspective_gemini` /
      `render_relight_existing` / `render_style_variations` only when the user
      explicitly asks to use their billed Google AI Studio `GEMINI_API_KEY`.
-6. **Always deliver ONE unified `.dwg` (`Model` + `Layout`) — never scatter views into separate files**:
+6. **Always deliver ONE unified studio-grade `.dwg` (`Model` + `Layout`) — never scatter views into separate files**:
    - Use **`acad_build_master_project_dwg`** as the default CAD tool. It
-     generates ONE single `.dwg` containing:
-     * **Model Space (`1:1` meters, `Z=0`)**: detailed furnished floorplan WITH
-       architectural section cut lines (`A-A'` horizontal, `B-B'` vertical or
-       user-specified cuts), full architectural sections (with cut wall/slab
-       hatch + projected background), and interior focal elevations neatly
-       spaced side-by-side.
-     * **Paper Space Layout (`A-01_LAMINA`, ISO A3/A2 in mm)**: architectural
-       border, cajetín (title block), and calibrated display-locked Viewports
-       at exact architectural scales framing Plan, Sections, and Elevations on
-       one sheet, opened directly in AutoCAD 2024 and plotted to PDF from the
-       Layout tab.
+     outputs ONE single `.dwg` following the studio monochrome/grayscale
+     architectural graphic standard:
+     * **SOLID BLACK poché** (`A-MUROS-POCHE`) on cut walls & floor/ceiling
+       slabs; **soft light gray** (`A-MOBILIARIO`) on loose furniture; dark
+       medium weight on custom carpentry; **45° architectural oblique ticks**
+       (`_ARCHTICK`) with **2-tier exterior dimension chains** (partial +
+       total) on all 4 sides of Plan and both sides of Sections; minimalist
+       **open-triangle section cut markers** (`A/A'`, `B/B'`).
+     * **Paper Space Layout (`A-01_LAMINA`, ISO A3/A2 in mm)**: Top full-width
+       framed **Planta** + Bottom side-by-side framed **Cortes / Elevación**,
+       right-aligned underlined titles (`ESC 1/50`), and optional Peruvian
+       horizontal **Membrete** (`include_title_block=True/False` with
+       `owner`, `address`, `designer`, `drafter`, `sheet_code`,
+       `floor_finish_note`), plotted cleanly to PDF from the Layout tab.
    - Only use standalone `acad_build_2d_plan_from_sketchup` /
      `acad_build_2d_elevation_from_sketchup` if the user explicitly asks for an
      isolated standalone view.
@@ -102,14 +105,16 @@ A3/A2 Sheets & PDFs in AutoCAD 2024 -> Automatic BOQ Quantity Takeoff (CSV)**.
 - Chain the Night/alternate lighting render from the approved Day render PNG so
   all furniture, foliage, and decor stay 100% consistent.
 
-### Phase 5: Single Master `.dwg` (`Model` + `Layout`) & PDF (AutoCAD 2024)
+### Phase 5: Single Studio Master `.dwg` (`Model` + `Layout`) & PDF (AutoCAD 2024)
 - Call **`acad_build_master_project_dwg`** passing `project_name`,
   `dwg_filename`, `sections` (default: horizontal `A-A'` + vertical `B-B'`),
-  `elevations` (default: focal north wall), `paper_size="A3"`,
-  `preferred_scale=50`, `open_in_autocad=True`, and `export_pdf=True`.
-- Confirm AutoCAD 2024 opens the single master `.dwg` with `Model` (Plan + Cut
-  Lines + Sections + Elevation) and `A-01_LAMINA` Layout (framed sheet +
-  cajetín + locked viewports) plus the plotted PDF.
+  `elevations` (optional focal walls), `paper_size="A3"`, `preferred_scale=50`,
+  `floor_finish_note`, `include_title_block` (`True` with `owner`/`address`/
+  `designer`/`drafter`/`sheet_code`, or `False` for pure minimalist sheets),
+  `open_in_autocad=True`, and `export_pdf=True`.
+- Confirm AutoCAD 2024 opens the single master `.dwg` with `Model` (SOLID black
+  cut walls + 2-tier ARCHTICK dims + open-triangle cuts) and `A-01_LAMINA`
+  Layout (Top Planta / Bottom Cortes + optional Membrete) plus the plotted PDF.
 
 ### Phase 6: Automatic Quantity Takeoff / Metrado (BOQ)
 - Call `su_compute_takeoff_boq` to compute floor/ceiling m², gross vs. net wall
