@@ -13,7 +13,7 @@ description: >-
   project.
 ---
 
-# Interior Design CAD, BOQ, Melamine & Render Pipeline (v1.0.0)
+# Interior Design CAD, BOQ, Melamine, Render & Client 3D Portal Pipeline (v1.1.0)
 
 Execute complete interior design deliverables — from an external `.dxf`/vector
 `.pdf` floorplan, a new brief, OR an already-started SketchUp `.skp` model —
@@ -22,7 +22,9 @@ through **Bidirectional CAD->3D Ingestion -> SketchUp 2025 3D Modeling Pro
 Audit, LayOut Vector HLR) -> Consistent Photorealistic Renders -> Multi-Sheet
 Single-DWG (`A-01`, `A-02` Cielo Raso, `A-03` Carpintería, `S-01` Seguridad
 INDECI) + Visual QA & PDFs in AutoCAD 2024 -> BOQ Quantity Takeoff, Preliminary
-Budget (PEN S/ / USD $) & 18 mm Melamine Cutlist Optimizer (`2.44 x 1.83 m`)**.
+Budget (PEN S/ / USD $) & 18 mm Melamine Cutlist Optimizer (`2.44 x 1.83 m`) ->
+1-Click Self-Hosted Client 3D Showcase Portal (`.glb` Three.js + Day/Night
+Slider + PDFs + PIN + Admin Panel)**.
 
 ## Non-Negotiable Rules
 
@@ -122,6 +124,15 @@ Budget (PEN S/ / USD $) & 18 mm Melamine Cutlist Optimizer (`2.44 x 1.83 m`)**.
   sheet optimization, tapacanto ml, visual PNG cutting diagram, and combined
   preliminary budget!
 
+### Phase 7 (Optional): Publish Interactive 3D Client Showcase to VPS (`v1.1.0`)
+- When the user asks to share the project online or generate a client link,
+  call **`cad_publish_client_portal`** with `project_slug`, `title`,
+  `client_name`, `render_paths` (Day & Night PNGs for the interactive slider),
+  `plan_pdf_paths` (plotted `A-01`/`A-02`/`A-03`/`S-01` PDFs), optional
+  `access_pin`, and `show_budget=False` (default hidden; toggleable anytime in
+  `/admin`). It exports a lightweight `.glb` 3D model + SketchUp cameras and
+  uploads everything to the VPS, returning the ready-to-share client URL!
+
 ## Verification Checklist
 Before presenting a finished interior project, verify:
 - [ ] `su_audit_ergonomics_collisions` passed with zero 3D collisions.
@@ -131,3 +142,5 @@ Before presenting a finished interior project, verify:
 - [ ] Master `.dwg` passed `visual_qa` (`PASS`) across all Layout tabs.
 - [ ] BOQ CSV, Preliminary Budget CSV, and Melamine Cutlist CSV + PNG diagram
       (when applicable) were generated and summarized.
+- [ ] If published to the VPS portal, share the client URL, PIN (if set), and
+      remind the user they can toggle budget visibility & branding in `/admin`.
